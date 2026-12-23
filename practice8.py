@@ -9,17 +9,19 @@ def main():
 
         if key in dictionary:
             del dictionary[key]
+        else:
+            print("Contact is not found...")
 
     def Search(dictionary):
-        key = input("Enter key to search : ").strip().title()
+        key = input("Enter name to search : ").strip().title()
         if key in dictionary:
-            print(dictionary[key])
+            print(f"{key} = {dictionary[key]}")
         else:
-            print("Key is not in dictionary...")
+            print("Name is not in dictionary...")
 
     def print_Contacts(dictionary):
-        sorted(dictionary)
-        for diction in dictionary:
+        
+        for diction in sorted(dictionary):
             print(f"{diction} = {dictionary[diction]}")
 
 
@@ -39,8 +41,15 @@ def main():
               "5. for exit.")
         try:
             choice = int(input("Enter your Choice : "))
+            if choice >5 or choice <0:
+                print("Enter valid choice between 1 to 5 ...")
+                continue
         except ValueError:
             print("Enter valid choice : ")
+            continue
+        except UnboundLocalError:
+            print("Enter choice in int ...")
+            continue
 
         match choice:
             case 1:
@@ -53,7 +62,6 @@ def main():
                 print_Contacts(contacts)
             case 5:
                 break
-
-    
-
+            
+                
 main()
